@@ -65,34 +65,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 74px;
+      gap: 10px;
+      min-height: 70px;
       position: relative;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .brand img { height: 46px; width: auto; }
+    .brand img { height: 40px; width: auto; }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
       list-style: none;
     }
     .nav-item { position: static; }
     .nav-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: 12px;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--navy);
       background: transparent;
       border: none;
@@ -115,7 +115,7 @@
     .mega-backdrop {
       display: none;
       position: fixed;
-      inset: 74px 0 0 0;
+      inset: 70px 0 0 0;
       background: rgba(6, 23, 45, 0.24);
       backdrop-filter: blur(4px);
       z-index: 90;
@@ -200,21 +200,28 @@
     .mega-preview p { font-size: 0.84rem; color: #CBD5E1; margin-bottom: 14px; line-height: 1.6; }
 
     /* ===== Header Action Buttons ===== */
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #FFFFFF;
       color: var(--navy);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-actions .btn-primary {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 10px;
     }
     .icon-pill:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
     .icon-pill.admin-pill { background: #F1F5FA; border-color: #CBD7E8; }
@@ -1036,11 +1043,11 @@
       .hero-window, .calc-window, .contact-grid, .mega-window.open { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 860px) {
+    @media (max-width: 1040px) {
       .nav-menu {
         display: none;
         position: absolute;
-        top: 74px; left: 0; right: 0;
+        top: 70px; left: 0; right: 0;
         background: #FFFFFF;
         flex-direction: column;
         align-items: stretch;
@@ -1108,8 +1115,8 @@
       </ul>
 
       <div class="nav-actions">
-        <button type="button" class="icon-pill" onclick="openSearchModal()" title="Search">
-          🔍 <span class="hide-sm" data-i18n="btn_search">جستجو</span>
+        <button type="button" class="icon-pill" onclick="openSearchModal()" title="Search" style="width:36px;padding:0;">
+          🔍
         </button>
         <button type="button" class="icon-pill" onclick="toggleLang()" id="langBtn">EN</button>
         <button type="button" class="icon-pill" onclick="toggleDrawer(true)">
@@ -2002,7 +2009,7 @@
 
     /* ===== Mega-Menu Windows ===== */
     function openMega(which) {
-      if (window.innerWidth <= 860) return;
+      if (window.innerWidth <= 1040) return;
       cancelCloseMega();
       closeAllMegas();
       const id = which === 'products' ? 'megaProducts' : 'megaSolutions';
@@ -2012,7 +2019,7 @@
       document.getElementById('megaBackdrop').classList.add('open');
     }
     function toggleMega(which) {
-      if (window.innerWidth <= 860) {
+      if (window.innerWidth <= 1040) {
         switchView(which);
         return;
       }
