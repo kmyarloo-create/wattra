@@ -1039,6 +1039,131 @@
     }
     .toast.show { display: block; animation: windowPop 0.2s ease; }
 
+    /* ===== WordPress-Style Floating Admin Bar & Dashboard ===== */
+    .wp-admin-bar {
+      display: none;
+      background: #1D2327;
+      color: #F0F0F1;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--orange);
+      position: relative;
+      z-index: 150;
+    }
+    .wp-admin-bar.show, .wp-admin-bar.active { display: flex; }
+    .wp-bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .wp-bar-btn {
+      background: rgba(255,255,255,0.09);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .wp-bar-btn:hover { background: var(--blue); }
+    .wp-bar-btn.publish { background: #16A34A; border-color: #16A34A; }
+    .wp-bar-btn.edit-page { background: var(--orange); border-color: var(--orange); }
+
+    .wp-layout {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      min-height: 680px;
+    }
+    .wp-sidebar {
+      background: #1D2327;
+      color: #F0F0F1;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wp-side-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .wp-side-btn:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+    .wp-side-btn.active { background: var(--blue); color: #FFFFFF; }
+
+    .wp-dash-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .wp-stat-card {
+      background: #F8FAFD;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .wp-stat-card strong { display: block; font-size: 1.5rem; font-weight: 900; color: var(--navy); }
+    .wp-stat-card span { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+
+    .pe-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pe-subtab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .pe-subtab.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .pe-card {
+      background: #F8FAFD;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .pe-block-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .custom-block-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F8FE 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      margin: 24px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 900px) {
+      .wp-layout { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 1060px) {
       .hero-window, .calc-window, .contact-grid, .mega-window.open { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1076,6 +1201,22 @@
   </style>
 </head>
 <body>
+
+  <!-- ===== WordPress-style Admin Top Bar (visible when logged in) ===== -->
+  <div class="wp-admin-bar" id="wpAdminBar">
+    <div class="wp-bar-group">
+      <strong>⚡ پیشخوان WATTRA</strong>
+      <button type="button" class="wp-bar-btn" onclick="switchView('admin');switchAdminTab('dashboard')">داشبورد</button>
+      <button type="button" class="wp-bar-btn edit-page" onclick="editCurrentPageInWP()">✏️ ادیت همین صفحه</button>
+      <button type="button" class="wp-bar-btn" onclick="switchView('admin');switchAdminTab('cms-products')">+ محصول</button>
+      <button type="button" class="wp-bar-btn" onclick="switchView('admin');createBlankInvoice()">🧾 پیش‌فاکتور</button>
+    </div>
+    <div class="wp-bar-group">
+      <span id="cloudStatusBadge" style="font-size:0.75rem;color:#86EFAC;">● حالت آماده</span>
+      <button type="button" class="wp-bar-btn publish" onclick="publishToCloud()">💾 انتشار تغییرات روی سایت</button>
+      <button type="button" class="wp-bar-btn" onclick="logoutAdmin()">خروج</button>
+    </div>
+  </div>
 
   <!-- ===== Sunrun / Enpal / SystemKhorshidi Inspired Sticky Top Navigation ===== -->
   <header class="site-header">
@@ -1150,7 +1291,8 @@
 
     <!-- ==================== VIEW 1: HOME ==================== -->
     <section id="view-home" class="view-section active">
-      <div class="hero-window">
+      <div id="customBlocks-home-top"></div>
+      <div class="hero-window" id="secHeroBlock">
         <div>
           <div class="hero-badge">⚡ <span id="heroBadgeText">مهندسی انرژی خورشیدی و ذخیره برق</span></div>
           <h1 class="hero-title" id="heroMainTitle">
@@ -1206,6 +1348,7 @@
       </div>
 
       <!-- 3D Windowed Category Showcase on Home -->
+      <div id="secHomeCatsBlock">
       <div class="sec-head">
         <div>
           <span class="sec-kicker" data-i18n="kicker_cats">دسته‌بندی تجهیزات</span>
@@ -1215,8 +1358,10 @@
         <button type="button" class="btn btn-navy" onclick="switchView('products')" data-i18n="btn_all_cats">ورود به بخش تجهیزات</button>
       </div>
       <div class="cat-grid" id="homeCatGrid"></div>
+      </div>
 
       <!-- Before / After Visual Window -->
+      <div id="secHomeCompareBlock">
       <div class="sec-head">
         <div>
           <span class="sec-kicker" data-i18n="kicker_compare">پایداری برق</span>
@@ -1236,6 +1381,8 @@
         <div class="compare-line" id="compareLine"><div class="compare-handle">⇄</div></div>
         <input type="range" min="5" max="95" value="50" class="compare-slider" oninput="updateCompare(this.value)" />
       </div>
+      </div>
+      <div id="customBlocks-home"></div>
     </section>
 
     <!-- ==================== VIEW 2: PRODUCTS (WINDOWED CATEGORIES) ==================== -->
@@ -1270,6 +1417,7 @@
         </div>
         <div class="products-grid" id="openedCatGrid"></div>
       </div>
+      <div id="customBlocks-products"></div>
     </section>
 
     <!-- ==================== VIEW 3: PROJECTS TAB (REAL PHOTO GALLERY) ==================== -->
@@ -1288,6 +1436,7 @@
         </div>
       </div>
       <div class="projects-grid" id="projectsGrid"></div>
+      <div id="customBlocks-projects"></div>
     </section>
 
     <!-- ==================== VIEW 4: SOLUTIONS & CALCULATOR ==================== -->
@@ -1359,6 +1508,7 @@
           </button>
         </div>
       </div>
+      <div id="customBlocks-solutions"></div>
     </section>
 
     <!-- ==================== VIEW 5: CONTACT US TAB ==================== -->
@@ -1405,33 +1555,74 @@
           </form>
         </div>
       </div>
+      <div id="customBlocks-contact"></div>
     </section>
 
-    <!-- ==================== VIEW 6: ADMIN PANEL (INVOICES + FULL CMS) ==================== -->
+    <!-- ==================== VIEW 6: WORDPRESS-STYLE ADMIN PANEL ==================== -->
     <section id="view-admin" class="view-section">
       <div class="admin-shell">
         <div class="admin-top">
           <div>
-            <h2 style="font-size:1.3rem;font-weight:900;">پنل مدیریت جامع WATTRA</h2>
-            <span style="font-size:0.84rem;color:#CBD5E1;">مدیریت درخواست‌های اجرایی، صدور پیش‌فاکتور و فاکتور نهایی مطابق قالب رسمی و ویرایش تمام بخش‌های سایت</span>
+            <h2 style="font-size:1.3rem;font-weight:900;">پیشخوان مدیریت و صفحه‌ساز WATTRA</h2>
+            <span style="font-size:0.84rem;color:#CBD5E1;">ویرایش صفحات سایت (ادیت پیج)، مدیریت محصولات و پروژه‌ها، و صدور پیش‌فاکتور و فاکتور نهایی</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline" onclick="exportAdminBackup()">💾 خروجی پشتیبان JSON</button>
-            <button type="button" class="btn btn-primary" onclick="switchView('home')">بازگشت به سایت</button>
+            <button type="button" class="btn btn-primary" style="background:#16A34A;box-shadow:none;" onclick="publishToCloud()">💾 انتشار و ذخیره روی سایت زنده</button>
+            <button type="button" class="btn btn-outline" onclick="exportAdminBackup()">خروجی پشتیبان</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('home')">نمایش سایت</button>
           </div>
         </div>
 
-        <div class="admin-tabs">
-          <button class="admin-tab-btn active" onclick="switchAdminTab('requests', this)">📥 درخواست‌های جدید اجرایی</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('invoice', this)">🧾 صدور پیش‌فاکتور و فاکتور نهایی</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('cms-general', this)">✏️ ویرایش متون و اطلاعات تماس</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('cms-products', this)">📦 مدیریت محصولات و دسته‌ها</button>
-          <button class="admin-tab-btn" onclick="switchAdminTab('cms-projects', this)">📸 مدیریت پروژه‌ها</button>
-        </div>
+        <div class="wp-layout">
+          <aside class="wp-sidebar">
+            <button type="button" class="wp-side-btn active" data-pane="dashboard" onclick="switchAdminTab('dashboard', this)">📊 پیشخوان</button>
+            <button type="button" class="wp-side-btn" data-pane="page-editor" onclick="switchAdminTab('page-editor', this)">📝 ادیت پیج (ویرایش صفحات)</button>
+            <button type="button" class="wp-side-btn" data-pane="requests" onclick="switchAdminTab('requests', this)">📥 درخواست‌های جدید</button>
+            <button type="button" class="wp-side-btn" data-pane="invoice" onclick="switchAdminTab('invoice', this)">🧾 پیش‌فاکتور و فاکتور نهایی</button>
+            <button type="button" class="wp-side-btn" data-pane="cms-products" onclick="switchAdminTab('cms-products', this)">📦 محصولات و دسته‌ها</button>
+            <button type="button" class="wp-side-btn" data-pane="cms-projects" onclick="switchAdminTab('cms-projects', this)">📸 پروژه‌های اجرایی</button>
+            <button type="button" class="wp-side-btn" data-pane="cms-general" onclick="switchAdminTab('cms-general', this)">📞 اطلاعات تماس و سئو</button>
+            <button type="button" class="wp-side-btn" data-pane="settings" onclick="switchAdminTab('settings', this)">🔐 امنیت و تغییر رمز</button>
+          </aside>
 
-        <div class="admin-body">
+          <div class="admin-body">
+            <!-- PANE 0: WORDPRESS DASHBOARD -->
+            <div class="admin-pane active" id="pane-dashboard">
+              <h3 style="font-weight:900;color:var(--navy);margin-bottom:14px;">نمای کلی پیشخوان واترا</h3>
+              <div class="wp-dash-cards" id="wpDashCards"></div>
+              <div class="pe-card">
+                <h4 style="font-weight:800;color:var(--navy);margin-bottom:8px;">دسترسی سریع مدیریتی</h4>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" onclick="switchAdminTab('page-editor')">✏️ باز کردن ادیت پیج (صفحه‌ساز)</button>
+                  <button type="button" class="btn btn-navy" onclick="createBlankInvoice()">🧾 صدور پیش‌فاکتور یا فاکتور جدید</button>
+                  <button type="button" class="btn btn-outline" onclick="switchAdminTab('cms-products')">📦 افزودن محصول جدید</button>
+                  <button type="button" class="btn btn-outline" onclick="switchAdminTab('cms-projects')">📸 افزودن پروژه با عکس</button>
+                </div>
+              </div>
+              <div class="pe-card" style="background:#FFF9F0;border-color:#FCD39D;">
+                <strong style="color:var(--navy);">راهنمای انتشار زنده روی wattra.ir:</strong>
+                <p style="font-size:0.86rem;color:var(--muted);margin-top:4px;">هر تغییری که در «ادیت پیج»، «محصولات»، «پروژه‌ها» یا «اطلاعات تماس» می‌دهید، با زدن دکمهٔ سبز <strong>«انتشار و ذخیره روی سایت زنده»</strong> بلافاصله در سرور کلودفلر ذخیره شده و برای تمام بازدیدکنندگان روی دامنهٔ wattra.ir نمایش داده می‌شود.</p>
+              </div>
+            </div>
+
+            <!-- PANE: PAGE EDITOR (ادیت پیج) -->
+            <div class="admin-pane" id="pane-page-editor">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h3 style="font-weight:900;color:var(--navy);">ادیت پیج — ویرایشگر دیداری صفحات و بلوک‌ها</h3>
+                <button type="button" class="btn btn-primary" style="background:#16A34A;box-shadow:none;" onclick="saveAndPublishPageEditor()">💾 ذخیره و انتشار صفحه</button>
+              </div>
+              <div class="pe-subtabs" id="pePageTabs">
+                <button type="button" class="pe-subtab active" onclick="selectEditorPage('home', this)">صفحه اصلی (خانه)</button>
+                <button type="button" class="pe-subtab" onclick="selectEditorPage('products', this)">صفحه محصولات</button>
+                <button type="button" class="pe-subtab" onclick="selectEditorPage('projects', this)">صفحه پروژه‌ها</button>
+                <button type="button" class="pe-subtab" onclick="selectEditorPage('solutions', this)">راهکارها و محاسبه‌گر</button>
+                <button type="button" class="pe-subtab" onclick="selectEditorPage('contact', this)">ارتباط با ما</button>
+                <button type="button" class="pe-subtab" onclick="selectEditorPage('theme', this)">ظاهر، منو و رنگ‌ها</button>
+              </div>
+              <div id="pageEditorBody"></div>
+            </div>
           <!-- ADMIN PANE 1: REQUESTS -->
-          <div class="admin-pane active" id="pane-requests">
+          <div class="admin-pane" id="pane-requests">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
               <h3 style="font-weight:800;color:var(--navy);">لیست درخواست‌های ثبت‌شده و پروژه‌های فعال</h3>
               <button type="button" class="btn btn-navy" onclick="createBlankInvoice()">+ ایجاد سند جدید از صفر</button>
@@ -1595,7 +1786,13 @@
                 <option value="mounting">تجهیزات نصب و استراکچر</option>
                 <option value="lighting">چراغ خورشیدی</option>
               </select>
-              <input id="newProdImg" placeholder="مسیر یا لینک تصویر (اختیاری)" dir="ltr" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="newProdImg" placeholder="مسیر یا لینک تصویر (اختیاری)" dir="ltr" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);" />
+                <label class="btn btn-outline" style="padding:9px 12px;cursor:pointer;white-space:nowrap;">
+                  📁 عکس
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'newProdImg')" />
+                </label>
+              </div>
               <button type="button" class="btn btn-primary" onclick="addProductFromAdmin()">+ افزودن محصول</button>
             </div>
             <div style="max-height:420px;overflow-y:auto;">
@@ -1613,7 +1810,13 @@
               <input id="newProjFa" placeholder="عنوان فارسی پروژه" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
               <input id="newProjEn" placeholder="English Project Title" dir="ltr" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
               <input id="newProjLoc" placeholder="مکان و ظرفیت (مثلاً تهران - ۱۰ کیلووات)" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
-              <input id="newProjImg" placeholder="مسیر تصویر" dir="ltr" value="assets/projects/proj_room_full.webp" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="newProjImg" placeholder="مسیر تصویر" dir="ltr" value="assets/projects/proj_room_full.webp" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);" />
+                <label class="btn btn-outline" style="padding:9px 12px;cursor:pointer;white-space:nowrap;">
+                  📁 عکس
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'newProjImg')" />
+                </label>
+              </div>
               <button type="button" class="btn btn-primary" onclick="addProjectFromAdmin()">+ افزودن پروژه</button>
             </div>
             <div style="max-height:420px;overflow-y:auto;">
@@ -1622,6 +1825,30 @@
                 <tbody id="adminProjTbody"></tbody>
               </table>
             </div>
+          </div>
+
+          <!-- ADMIN PANE 6: SECURITY & SETTINGS -->
+          <div class="admin-pane" id="pane-settings">
+            <h3 style="font-weight:900;color:var(--navy);margin-bottom:14px;">امنیت، تغییر رمز عبور و پشتیبان‌گیری</h3>
+            <div class="pe-card" style="max-width:520px;">
+              <h4 style="font-weight:800;color:var(--navy);margin-bottom:10px;">تغییر رمز ورود مدیریت</h4>
+              <div class="field"><label>رمز فعلی</label><input type="password" id="secCurPass" dir="ltr" placeholder="رمز فعلی را وارد کنید" /></div>
+              <div class="field"><label>رمز جدید (حداقل ۶ کاراکتر)</label><input type="password" id="secNewPass1" dir="ltr" placeholder="رمز جدید" /></div>
+              <div class="field"><label>تکرار رمز جدید</label><input type="password" id="secNewPass2" dir="ltr" placeholder="تکرار رمز جدید" /></div>
+              <button type="button" class="btn btn-primary" onclick="changeAdminPassword()">ذخیره رمز جدید</button>
+            </div>
+            <div class="pe-card" style="max-width:520px;">
+              <h4 style="font-weight:800;color:var(--navy);margin-bottom:10px;">پشتیبان‌گیری و بازیابی کل محتوای سایت</h4>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-navy" onclick="exportAdminBackup()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+                <label class="btn btn-outline" style="cursor:pointer;">
+                  ⬆️ بازیابی از فایل پشتیبان
+                  <input type="file" accept=".json" style="display:none;" onchange="importAdminBackup(this)" />
+                </label>
+                <button type="button" class="btn btn-outline" onclick="resetSiteData()">بازگردانی پیش‌فرض</button>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -1659,13 +1886,13 @@
   <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')">
     <div class="modal-box" style="max-width:420px;">
       <button class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
-      <h3 style="font-weight:900;color:var(--navy);margin-bottom:6px;">ورود به پنل مدیریت WATTRA</h3>
-      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">رمز پیش‌فرض مدیر: <strong dir="ltr">1405</strong></p>
+      <h3 style="font-weight:900;color:var(--navy);margin-bottom:6px;">ورود به پیشخوان مدیریت WATTRA</h3>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">برای ورود به بخش ادیت پیج، مدیریت محصولات و صدور فاکتور، رمز مدیریت را وارد کنید.</p>
       <div class="field">
-        <label>کد دسترسی مدیریت</label>
-        <input type="password" id="adminPinInput" value="1405" dir="ltr" />
+        <label>رمز دسترسی مدیریت</label>
+        <input type="password" id="adminPinInput" value="" placeholder="رمز مدیریت را وارد کنید" dir="ltr" onkeydown="if(event.key==='Enter') verifyAdminPin()" />
       </div>
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="verifyAdminPin()">ورود به پنل</button>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="adminLoginBtn" onclick="verifyAdminPin()">ورود به پیشخوان</button>
     </div>
   </div>
 
@@ -1787,16 +2014,61 @@
           ]
         }
       ],
-      archives: []
+      archives: [],
+      theme: {
+        navy: '#0B2545',
+        orange: '#F38B1C',
+        blue: '#1976D2'
+      },
+      pages: {
+        home: {
+          showHero: true,
+          showCats: true,
+          showCompare: true,
+          badgeFa: 'مهندسی انرژی خورشیدی و ذخیره برق',
+          badgeEn: 'Solar Power & Energy Storage Engineering',
+          blocks: []
+        },
+        products: {
+          titleFa: 'پنجره محصولات و تجهیزات انرژی واترا',
+          titleEn: 'WATTRA Solar Equipment & Protection Catalog',
+          subFa: 'تمامی تجهیزات بدون قیمت نمایش داده می‌شوند؛ پس از انتخاب اقلام، پیش‌فاکتور رسمی بر اساس نرخ روز صادر می‌شود',
+          subEn: 'Equipment is listed without public prices; select items to receive an official WATTRA proforma invoice',
+          blocks: []
+        },
+        projects: {
+          titleFa: 'گالری پروژه‌های اجراشده و نمونه‌کارهای میدانی',
+          titleEn: 'Completed Solar & Storage Projects',
+          subFa: 'تصاویر واقعی از پروژه‌های اجراشده توسط تیم مهندسی واترا شامل نیروگاه‌های سقفی، سیستم‌های بکاپ باتری و تابلوهای حفاظت',
+          subEn: 'Real installation photography from WATTRA rooftop arrays, battery rooms, and ATS protection panels',
+          blocks: []
+        },
+        solutions: {
+          showCalc: true,
+          titleFa: 'راهکارهای مهندسی متناسب با کاربری شما',
+          titleEn: 'Engineered Solar Solutions for Every Load',
+          blocks: []
+        },
+        contact: {
+          titleFa: 'ارتباط با شرکت مهندسی انرژی واترا',
+          titleEn: 'Contact WATTRA Energy Engineering',
+          subFa: 'برای مشاوره مهندسی، بازدید محل پروژه و دریافت پیش‌فاکتور رسمی با دفتر یا کارشناسان ما در ارتباط باشید',
+          subEn: 'Reach our engineering office for site assessment, technical consultation, and official proforma quotes',
+          blocks: []
+        }
+      }
     };
 
+    const FALLBACK_PASS_HASH = 'aa5d7f1f6696792df8cfbc37f10e7615078af7265acd20f847ba52ec7c263362';
     let STATE = loadState();
     let currentView = 'home';
     let currentCatKey = null;
     let currentSubFilter = 'همه';
     let quoteCart = JSON.parse(localStorage.getItem('wattra_quote_cart') || '[]');
-    let invRows = JSON.parse(JSON.stringify(STATE.requests[0].items));
-    let adminAuthed = false;
+    let invRows = JSON.parse(JSON.stringify((STATE.requests && STATE.requests[0] && STATE.requests[0].items) || []));
+    let adminToken = sessionStorage.getItem('wattra_admin_token') || '';
+    let adminAuthed = Boolean(adminToken);
+    let activeEditorPage = 'home';
     let megaTimer = null;
 
     const I18N = {
@@ -1966,13 +2238,25 @@
     ];
     let heroIdx = 0;
 
+    function mergeDefaults(parsed) {
+      const defPages = JSON.parse(JSON.stringify(DEFAULT_STATE.pages));
+      const inPages = (parsed && parsed.pages) || {};
+      Object.keys(defPages).forEach(k => {
+        defPages[k] = { ...defPages[k], ...(inPages[k] || {}), blocks: Array.isArray((inPages[k] || {}).blocks) ? inPages[k].blocks : [] };
+      });
+      return {
+        ...DEFAULT_STATE,
+        ...(parsed || {}),
+        cms: { ...DEFAULT_STATE.cms, ...((parsed && parsed.cms) || {}) },
+        theme: { ...DEFAULT_STATE.theme, ...((parsed && parsed.theme) || {}) },
+        pages: defPages
+      };
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem('wattra_site_state_v2');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return { ...DEFAULT_STATE, ...parsed, cms: { ...DEFAULT_STATE.cms, ...(parsed.cms || {}) } };
-        }
+        if (saved) return mergeDefaults(JSON.parse(saved));
       } catch(e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -2393,7 +2677,7 @@
         <li>${isEn ? 'Instagram:' : 'اینستاگرام:'} <a href="https://www.instagram.com/wattra.energy/" target="_blank" rel="noopener" dir="ltr">${c.insta}</a></li>`;
     }
 
-    function submitInquiryForm(e) {
+    async function submitInquiryForm(e) {
       e.preventDefault();
       const name = document.getElementById('inqName').value.trim();
       const phone = document.getElementById('inqPhone').value.trim();
@@ -2403,41 +2687,484 @@
       const items = quoteCart.length
         ? quoteCart.map(q => ({ title: q.titleFa, unit: q.unit, qty: q.qty, price: 0, discount: 0 }))
         : [{ title: subject || 'تجهیزات سیستم خورشیدی واترا', unit: 'پکیج', qty: 1, price: 0, discount: 0 }];
-      STATE.requests.unshift({
+      const newReq = {
         id: 'REQ-' + (100 + STATE.requests.length + 1),
         date: new Date().toLocaleDateString('fa-IR'),
         name, phone, address, subject, note,
         status: 'جدید - در انتظار بررسی',
         items
-      });
+      };
+      STATE.requests.unshift(newReq);
       saveState();
+      try {
+        await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newReq)
+        });
+      } catch (err) {}
       e.target.reset();
       showToast(STATE.lang === 'en' ? 'Request registered in Admin Panel!' : 'درخواست شما در پنل مدیریت ثبت شد!');
     }
 
-    /* ===== Admin Panel & Invoice Studio ===== */
-    function openAdminAccess() {
-      if (adminAuthed) { switchView('admin'); return; }
-      document.getElementById('adminLoginModal').classList.add('open');
+    /* ===== Cloud Sync, Auth & WordPress-Style CMS ===== */
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    function verifyAdminPin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === '1405') {
-        adminAuthed = true;
-        closeModal('adminLoginModal');
-        switchView('admin');
-      } else {
-        showToast('کد دسترسی نادرست است');
+
+    function updateWpBarVisibility() {
+      const bar = document.getElementById('wpAdminBar');
+      if (bar) bar.classList.toggle('show', adminAuthed);
+      const badge = document.getElementById('cloudStatusBadge');
+      if (badge) {
+        const isCloud = adminToken && adminToken !== 'local';
+        badge.textContent = isCloud ? '● متصل به سرور کلودفلر' : '● حالت آفلاین / مرورگر';
+        badge.style.color = isCloud ? '#86EFAC' : '#FDE68A';
       }
     }
+
+    async function hydrateFromCloud() {
+      try {
+        const res = await fetch('/api/public', { cache: 'no-store' });
+        if (!res.ok) return;
+        const pub = await res.json();
+        if (pub && !pub.empty) {
+          STATE = mergeDefaults({ ...STATE, ...pub });
+          saveState();
+          applyLanguage();
+        }
+      } catch (e) {}
+    }
+
+    async function fetchAdminCloudData() {
+      if (!adminToken || adminToken === 'local') return;
+      try {
+        const res = await fetch('/api/admin/data', {
+          headers: { 'Authorization': 'Bearer ' + adminToken },
+          cache: 'no-store'
+        });
+        if (res.status === 401) {
+          adminToken = '';
+          adminAuthed = false;
+          sessionStorage.removeItem('wattra_admin_token');
+          updateWpBarVisibility();
+          return;
+        }
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.publicState) STATE = mergeDefaults({ ...STATE, ...data.publicState });
+          if (Array.isArray(data.requests) && data.requests.length) STATE.requests = data.requests;
+          if (Array.isArray(data.archives)) STATE.archives = data.archives;
+          saveState();
+          applyLanguage();
+          if (currentView === 'admin') renderAdminAll();
+        }
+      } catch (e) {}
+    }
+
+    async function publishToCloud() {
+      saveState();
+      applyLanguage();
+      if (!adminToken || adminToken === 'local') {
+        showToast('تغییرات روی این مرورگر ذخیره شد (برای انتشار سراسری روی wattra.ir وارد شوید)');
+        return;
+      }
+      const badge = document.getElementById('cloudStatusBadge');
+      if (badge) badge.textContent = '⏳ در حال انتشار روی سرور...';
+      try {
+        const res = await fetch('/api/admin/save', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + adminToken
+          },
+          body: JSON.stringify({
+            publicState: {
+              cms: STATE.cms,
+              products: STATE.products,
+              projects: STATE.projects,
+              theme: STATE.theme,
+              pages: STATE.pages
+            },
+            requests: STATE.requests,
+            archives: STATE.archives
+          })
+        });
+        if (res.ok) {
+          updateWpBarVisibility();
+          showToast('✅ تغییرات با موفقیت روی سایت زنده (wattra.ir) منتشر شد!');
+        } else {
+          showToast('خطا در ذخیره روی سرور کلودفلر (' + res.status + ')');
+        }
+      } catch (e) {
+        showToast('خطا در ارتباط با سرور برای انتشار تغییرات');
+      }
+    }
+
+    function openAdminAccess() {
+      if (adminAuthed) { switchView('admin'); return; }
+      const inp = document.getElementById('adminPinInput');
+      if (inp) inp.value = '';
+      document.getElementById('adminLoginModal').classList.add('open');
+      setTimeout(() => { if (inp) inp.focus(); }, 80);
+    }
+
+    async function verifyAdminPin() {
+      const inp = document.getElementById('adminPinInput');
+      const btn = document.getElementById('adminLoginBtn');
+      const pin = (inp.value || '').trim();
+      if (!pin) return showToast('رمز مدیریت را وارد کنید');
+      if (btn) btn.disabled = true;
+      let loggedIn = false;
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pin })
+        });
+        if (res.status === 200) {
+          const data = await res.json();
+          if (data && data.ok && data.token) {
+            adminToken = data.token;
+            loggedIn = true;
+          }
+        } else if (res.status === 401) {
+          if (btn) btn.disabled = false;
+          return showToast('رمز دسترسی نادرست است');
+        }
+      } catch (e) {}
+
+      if (!loggedIn) {
+        const h = await sha256Hex(pin);
+        const localHash = localStorage.getItem('wattra_local_pass_hash') || FALLBACK_PASS_HASH;
+        if (h === localHash) {
+          adminToken = 'local';
+          loggedIn = true;
+        }
+      }
+      if (btn) btn.disabled = false;
+      if (!loggedIn) return showToast('رمز دسترسی نادرست است');
+
+      adminAuthed = true;
+      sessionStorage.setItem('wattra_admin_token', adminToken);
+      updateWpBarVisibility();
+      closeModal('adminLoginModal');
+      await fetchAdminCloudData();
+      switchView('admin');
+      switchAdminTab('dashboard');
+      showToast('خوش آمدید! نوار مدیریت وردپرسی واترا فعال شد');
+    }
+
+    function logoutAdmin() {
+      adminAuthed = false;
+      adminToken = '';
+      sessionStorage.removeItem('wattra_admin_token');
+      updateWpBarVisibility();
+      if (currentView === 'admin') switchView('home');
+      showToast('از پنل مدیریت خارج شدید');
+    }
+
+    async function changeAdminPassword() {
+      const cur = (document.getElementById('secCurPass').value || '').trim();
+      const n1 = (document.getElementById('secNewPass1').value || '').trim();
+      const n2 = (document.getElementById('secNewPass2').value || '').trim();
+      if (!cur || !n1) return showToast('رمز فعلی و رمز جدید را وارد کنید');
+      if (n1.length < 6) return showToast('رمز جدید باید حداقل ۶ کاراکتر باشد');
+      if (n1 !== n2) return showToast('تکرار رمز جدید مطابقت ندارد');
+
+      if (adminToken && adminToken !== 'local') {
+        try {
+          const res = await fetch('/api/admin/password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken },
+            body: JSON.stringify({ currentPassword: cur, newPassword: n1 })
+          });
+          const data = await res.json();
+          if (!res.ok) return showToast(data.error === 'wrong_current' ? 'رمز فعلی اشتباه است' : 'خطا در تغییر رمز');
+        } catch (e) {
+          return showToast('خطا در ارتباط با سرور');
+        }
+      } else {
+        const curH = await sha256Hex(cur);
+        const localHash = localStorage.getItem('wattra_local_pass_hash') || FALLBACK_PASS_HASH;
+        if (curH !== localHash) return showToast('رمز فعلی اشتباه است');
+      }
+      localStorage.setItem('wattra_local_pass_hash', await sha256Hex(n1));
+      document.getElementById('secCurPass').value = '';
+      document.getElementById('secNewPass1').value = '';
+      document.getElementById('secNewPass2').value = '';
+      showToast('✅ رمز مدیریت با موفقیت تغییر یافت');
+    }
+
     function switchAdminTab(pane, btn) {
-      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.wp-side-btn').forEach(b => {
+        b.classList.toggle('active', b === btn || b.dataset.pane === pane);
+      });
       document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
-      document.getElementById('pane-' + pane).classList.add('active');
+      const target = document.getElementById('pane-' + pane);
+      if (target) target.classList.add('active');
+      if (pane === 'page-editor') renderPageEditor();
+      if (pane === 'dashboard') renderWPDashboard();
+    }
+
+    function editCurrentPageInWP() {
+      const map = { home: 'home', products: 'products', projects: 'projects', solutions: 'solutions', contact: 'contact' };
+      activeEditorPage = map[currentView] || 'home';
+      switchView('admin');
+      switchAdminTab('page-editor');
+      document.querySelectorAll('#pePageTabs .pe-subtab').forEach(b => {
+        b.classList.toggle('active', (b.getAttribute('onclick') || '').includes("'" + activeEditorPage + "'"));
+      });
+      renderPageEditor();
+    }
+
+    function selectEditorPage(pg, btn) {
+      activeEditorPage = pg;
+      document.querySelectorAll('#pePageTabs .pe-subtab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderPageEditor();
+    }
+
+    function escAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function handleImageUpload(input, targetId, cb) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 960;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/webp', 0.82);
+          if (targetId && document.getElementById(targetId)) {
+            document.getElementById(targetId).value = dataUrl;
+          }
+          if (cb) cb(dataUrl);
+          showToast('تصویر فشرده‌سازی و آماده ثبت شد');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderWPDashboard() {
+      const el = document.getElementById('wpDashCards');
+      if (!el) return;
+      const totalBlocks = Object.values(STATE.pages || {}).reduce((s, p) => s + ((p.blocks && p.blocks.length) || 0), 0);
+      el.innerHTML = `
+        <div class="wp-stat-card"><strong>${STATE.products.length}</strong><span>تجهیزات کاتالوگ</span></div>
+        <div class="wp-stat-card"><strong>${STATE.projects.length}</strong><span>پروژه‌های اجرایی</span></div>
+        <div class="wp-stat-card"><strong>${STATE.requests.length}</strong><span>درخواست‌های استعلام</span></div>
+        <div class="wp-stat-card"><strong>${totalBlocks}</strong><span>بلوک‌های اختصاصی صفحات</span></div>`;
+    }
+
+    function renderPageEditor() {
+      const box = document.getElementById('pageEditorBody');
+      if (!box) return;
+      if (activeEditorPage === 'theme') {
+        const t = STATE.theme;
+        box.innerHTML = `
+          <div class="pe-card">
+            <h4 style="font-weight:800;color:var(--navy);margin-bottom:12px;">رنگ‌بندی قالب و هویت بصری</h4>
+            <div class="admin-grid">
+              <div class="field"><label>رنگ اصلی سرمه‌ای</label><input type="color" id="peColorNavy" value="${t.navy}" oninput="STATE.theme.navy=this.value;applyThemeColors();" /></div>
+              <div class="field"><label>رنگ تاکیدی نارنجی</label><input type="color" id="peColorOrange" value="${t.orange}" oninput="STATE.theme.orange=this.value;applyThemeColors();" /></div>
+              <div class="field"><label>رنگ لینک و المان آبی</label><input type="color" id="peColorBlue" value="${t.blue}" oninput="STATE.theme.blue=this.value;applyThemeColors();" /></div>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="STATE.theme={navy:'#0B2545',orange:'#F38B1C',blue:'#1976D2'};applyThemeColors();renderPageEditor();">بازگشت رنگ‌های پیش‌فرض</button>
+          </div>`;
+        return;
+      }
+
+      const p = STATE.pages[activeEditorPage];
+      let html = '<div class="pe-card"><h4 style="font-weight:800;color:var(--navy);margin-bottom:12px;">تنظیمات متن و بخش‌های صفحه</h4><div class="admin-grid">';
+      if (activeEditorPage === 'home') {
+        html += `
+          <div class="field"><label>نشان بالای تیتر (فارسی)</label><input id="peBadgeFa" value="${escAttr(p.badgeFa)}" oninput="STATE.pages.home.badgeFa=this.value" /></div>
+          <div class="field"><label>نشان بالای تیتر (انگلیسی)</label><input id="peBadgeEn" dir="ltr" value="${escAttr(p.badgeEn)}" oninput="STATE.pages.home.badgeEn=this.value" /></div>
+          <div class="field"><label>تیتر اصلی (فارسی)</label><input id="peHeroTitleFa" value="${escAttr(STATE.cms.heroTitleFa)}" oninput="STATE.cms.heroTitleFa=this.value" /></div>
+          <div class="field"><label>تیتر اصلی (انگلیسی)</label><input id="peHeroTitleEn" dir="ltr" value="${escAttr(STATE.cms.heroTitleEn)}" oninput="STATE.cms.heroTitleEn=this.value" /></div>
+          <div class="field"><label>توضیح زیر تیتر (فارسی)</label><textarea rows="2" oninput="STATE.cms.heroDescFa=this.value">${STATE.cms.heroDescFa}</textarea></div>
+          <div class="field"><label>توضیح زیر تیتر (انگلیسی)</label><textarea rows="2" dir="ltr" oninput="STATE.cms.heroDescEn=this.value">${STATE.cms.heroDescEn}</textarea></div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" ${p.showHero!==false?'checked':''} onchange="STATE.pages.home.showHero=this.checked" /> نمایش پنجره هیرو</label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" ${p.showCats!==false?'checked':''} onchange="STATE.pages.home.showCats=this.checked" /> نمایش دسته‌بندی تجهیزات</label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" ${p.showCompare!==false?'checked':''} onchange="STATE.pages.home.showCompare=this.checked" /> نمایش بخش مقایسه قبل/بعد</label>
+        </div>`;
+      } else {
+        html += `
+          <div class="field"><label>عنوان صفحه (فارسی)</label><input value="${escAttr(p.titleFa)}" oninput="STATE.pages['${activeEditorPage}'].titleFa=this.value" /></div>
+          <div class="field"><label>عنوان صفحه (انگلیسی)</label><input dir="ltr" value="${escAttr(p.titleEn)}" oninput="STATE.pages['${activeEditorPage}'].titleEn=this.value" /></div>
+          ${p.subFa !== undefined ? `<div class="field"><label>توضیح صفحه (فارسی)</label><textarea rows="2" oninput="STATE.pages['${activeEditorPage}'].subFa=this.value">${p.subFa||''}</textarea></div>` : ''}
+          ${p.subEn !== undefined ? `<div class="field"><label>توضیح صفحه (انگلیسی)</label><textarea rows="2" dir="ltr" oninput="STATE.pages['${activeEditorPage}'].subEn=this.value">${p.subEn||''}</textarea></div>` : ''}
+        </div>`;
+        if (activeEditorPage === 'solutions') {
+          html += `<label style="display:flex;align-items:center;gap:6px;font-weight:700;margin-top:8px;"><input type="checkbox" ${p.showCalc!==false?'checked':''} onchange="STATE.pages.solutions.showCalc=this.checked" /> نمایش محاسبه‌گر هوشمند</label>`;
+        }
+      }
+      html += '</div>';
+
+      const blocks = p.blocks || [];
+      html += `
+        <div class="pe-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h4 style="font-weight:800;color:var(--navy);">بلوک‌های اختصاصی صفحه (بنر، متن، تصویر و دکمه)</h4>
+            <button type="button" class="btn btn-primary" onclick="addCustomBlock('${activeEditorPage}')">+ افزودن بلوک جدید</button>
+          </div>
+          ${blocks.length ? blocks.map((b, idx) => `
+            <div class="pe-block-row" style="display:block;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                <strong>بلوک #${idx + 1}</strong>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="moveBlock('${activeEditorPage}', ${idx}, -1)">▲</button>
+                  <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="moveBlock('${activeEditorPage}', ${idx}, 1)">▼</button>
+                  <button type="button" class="btn btn-outline" style="padding:4px 10px;color:#DC2626;" onclick="deleteBlock('${activeEditorPage}', ${idx})">حذف</button>
+                </div>
+              </div>
+              <div class="admin-grid">
+                <div class="field"><label>تیتر بلوک</label><input value="${escAttr(b.titleFa)}" oninput="STATE.pages['${activeEditorPage}'].blocks[${idx}].titleFa=this.value" /></div>
+                <div class="field"><label>عنوان انگلیسی (اختیاری)</label><input dir="ltr" value="${escAttr(b.titleEn)}" oninput="STATE.pages['${activeEditorPage}'].blocks[${idx}].titleEn=this.value" /></div>
+                <div class="field"><label>متن توضیحات</label><textarea rows="2" oninput="STATE.pages['${activeEditorPage}'].blocks[${idx}].textFa=this.value">${b.textFa||''}</textarea></div>
+                <div class="field">
+                  <label>تصویر بلوک (اختیاری)</label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="blkImg_${idx}" dir="ltr" value="${escAttr(b.img)}" oninput="STATE.pages['${activeEditorPage}'].blocks[${idx}].img=this.value" />
+                    <label class="btn btn-outline" style="padding:8px 10px;cursor:pointer;white-space:nowrap;">📁 عکس<input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'blkImg_${idx}', function(u){STATE.pages['${activeEditorPage}'].blocks[${idx}].img=u;})" /></label>
+                  </div>
+                </div>
+                <div class="field"><label>متن دکمه (اختیاری)</label><input value="${escAttr(b.btnText)}" oninput="STATE.pages['${activeEditorPage}'].blocks[${idx}].btnText=this.value" /></div>
+                <div class="field"><label>مقصد دکمه</label>
+                  <select onchange="STATE.pages['${activeEditorPage}'].blocks[${idx}].btnView=this.value">
+                    <option value="contact" ${b.btnView==='contact'?'selected':''}>ارتباط با ما / پیش‌فاکتور</option>
+                    <option value="products" ${b.btnView==='products'?'selected':''}>محصولات و تجهیزات</option>
+                    <option value="projects" ${b.btnView==='projects'?'selected':''}>پروژه‌های اجرایی</option>
+                    <option value="solutions" ${b.btnView==='solutions'?'selected':''}>محاسبه‌گر هوشمند</option>
+                  </select>
+                </div>
+              </div>
+            </div>`).join('') : '<p style="color:var(--muted);font-size:0.86rem;">هنوز بلوک اضافه‌ای برای این صفحه نساخته‌اید. روی «+ افزودن بلوک جدید» بزنید.</p>'}
+        </div>`;
+      box.innerHTML = html;
+    }
+
+    function addCustomBlock(pg) {
+      if (!STATE.pages[pg].blocks) STATE.pages[pg].blocks = [];
+      STATE.pages[pg].blocks.push({
+        titleFa: 'بخش جدید معرفی واترا',
+        titleEn: 'New WATTRA Highlight',
+        textFa: 'متن دلخواه خود را اینجا بنویسید تا بلافاصله در این صفحه نمایش داده شود.',
+        img: '',
+        btnText: 'درخواست مشاوره',
+        btnView: 'contact'
+      });
+      renderPageEditor();
+    }
+
+    function moveBlock(pg, idx, dir) {
+      const arr = STATE.pages[pg].blocks;
+      const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      const tmp = arr[idx];
+      arr[idx] = arr[to];
+      arr[to] = tmp;
+      renderPageEditor();
+    }
+
+    function deleteBlock(pg, idx) {
+      STATE.pages[pg].blocks.splice(idx, 1);
+      renderPageEditor();
+    }
+
+    async function saveAndPublishPageEditor() {
+      await publishToCloud();
+    }
+
+    function applyThemeColors() {
+      const t = STATE.theme || DEFAULT_STATE.theme;
+      document.documentElement.style.setProperty('--navy', t.navy || '#0B2545');
+      document.documentElement.style.setProperty('--orange', t.orange || '#F38B1C');
+      document.documentElement.style.setProperty('--blue', t.blue || '#1976D2');
+    }
+
+    function renderCustomBlocks(pg) {
+      const container = document.getElementById('customBlocks-' + pg);
+      if (!container) return;
+      const blocks = (STATE.pages[pg] && STATE.pages[pg].blocks) || [];
+      const isEn = STATE.lang === 'en';
+      container.innerHTML = blocks.map(b => `
+        <div class="custom-block-banner">
+          <div>
+            <h3 style="font-size:1.28rem;font-weight:900;color:var(--navy);margin-bottom:8px;">${isEn && b.titleEn ? b.titleEn : b.titleFa}</h3>
+            <p style="font-size:0.93rem;color:var(--muted);line-height:1.8;margin-bottom:14px;">${b.textFa || ''}</p>
+            ${b.btnText ? `<button type="button" class="btn btn-primary" onclick="switchView('${b.btnView || 'contact'}')">${b.btnText}</button>` : ''}
+          </div>
+          ${b.img ? `<div style="text-align:center;"><img src="${b.img}" alt="${escAttr(b.titleFa)}" style="max-height:240px;border-radius:16px;object-fit:cover;margin:auto;" /></div>` : ''}
+        </div>`).join('');
+    }
+
+    function applyPageOverrides() {
+      applyThemeColors();
+      const isEn = STATE.lang === 'en';
+      const ph = STATE.pages.home;
+      if (ph) {
+        const bEl = document.getElementById('heroBadgeText');
+        if (bEl) bEl.textContent = isEn ? ph.badgeEn : ph.badgeFa;
+        const hEl = document.getElementById('secHeroBlock');
+        if (hEl) hEl.style.display = ph.showHero === false ? 'none' : '';
+        const cEl = document.getElementById('secHomeCatsBlock');
+        if (cEl) cEl.style.display = ph.showCats === false ? 'none' : '';
+        const cmpEl = document.getElementById('secHomeCompareBlock');
+        if (cmpEl) cmpEl.style.display = ph.showCompare === false ? 'none' : '';
+      }
+      const sol = STATE.pages.solutions;
+      const calcEl = document.querySelector('#view-solutions .calc-window');
+      if (calcEl && sol) calcEl.style.display = sol.showCalc === false ? 'none' : '';
+
+      const setTxt = (sel, fa, en) => {
+        const el = document.querySelector(sel);
+        if (el && (fa || en)) el.textContent = isEn && en ? en : (fa || en);
+      };
+      setTxt('[data-i18n="title_catalog"]', STATE.pages.products.titleFa, STATE.pages.products.titleEn);
+      setTxt('[data-i18n="sub_catalog"]', STATE.pages.products.subFa, STATE.pages.products.subEn);
+      setTxt('[data-i18n="title_projects"]', STATE.pages.projects.titleFa, STATE.pages.projects.titleEn);
+      setTxt('[data-i18n="sub_projects"]', STATE.pages.projects.subFa, STATE.pages.projects.subEn);
+      setTxt('[data-i18n="title_solutions"]', STATE.pages.solutions.titleFa, STATE.pages.solutions.titleEn);
+      setTxt('[data-i18n="title_contact"]', STATE.pages.contact.titleFa, STATE.pages.contact.titleEn);
+      setTxt('[data-i18n="sub_contact"]', STATE.pages.contact.subFa, STATE.pages.contact.subEn);
+
+      ['home', 'products', 'projects', 'solutions', 'contact'].forEach(renderCustomBlocks);
+    }
+
+    function importAdminBackup(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          STATE = mergeDefaults(parsed);
+          saveState();
+          renderAdminAll();
+          applyLanguage();
+          showToast('نسخه پشتیبان بازیابی شد — برای ثبت در سایت دکمه انتشار را بزنید');
+        } catch (err) {
+          showToast('فایل پشتیبان معتبر نیست');
+        }
+      };
+      r.readAsText(file);
     }
 
     function renderAdminAll() {
+      renderWPDashboard();
       // Requests table
       document.getElementById('adminReqTbody').innerHTML = STATE.requests.map((r, idx) => `
         <tr>
@@ -2779,6 +3506,7 @@
       renderContactInfo();
       renderQuoteDrawer();
       runCalc();
+      applyPageOverrides();
     }
 
     function setHeroSlide(idx) {
@@ -2793,7 +3521,10 @@
     }
 
     setInterval(() => setHeroSlide((heroIdx + 1) % HERO_SLIDES.length), 5000);
+    updateWpBarVisibility();
     applyLanguage();
+    hydrateFromCloud();
+    if (adminToken) fetchAdminCloudData();
   </script>
 </body>
 </html>

@@ -1,7 +1,15 @@
 {
   "name": "wattra",
+  "main": "worker.js",
   "compatibility_date": "2026-12-29",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CMS_KV",
+      "id": "633ee338106747c79eb0f6d1bc89e4c2"
+    }
+  ]
 }
